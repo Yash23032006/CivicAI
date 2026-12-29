@@ -1,0 +1,25 @@
+
+[project]
+name = "civicai"
+version = "0.1.0"
+description = "CivicAI - Citizen Development Intelligence"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "Flask",
+    "Flask-Cors",
+    "Werkzeug",
+    "supabase",
+    "google-genai",
+    "python-dotenv"
+]
+
+[tool.setuptools]
+py-modules = ["backend", "config"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["routes*", "services*"]
+exclude = ["frontend*", "venv*", ".venv*"]
+
+[tool.vercel]
+entrypoint = "backend:app"

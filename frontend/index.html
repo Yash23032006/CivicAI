@@ -1,0 +1,1259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CivicAI | Citizen Development Intelligence</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --navy: #101c32;
+    --navy-light: #1c3657;
+    --mint: #42d6b0;
+    --mint-dark: #159b7d;
+    --bg: #f4f7fa;
+    --text: #18263c;
+    --muted: #748196;
+    --border: #e5ebf2;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 78px;
+    padding: 12px 6%;
+    background: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 18px #101c3220;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--mint);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.logo h2 {
+    color: white;
+    margin: 0;
+    font-size: 22px;
+}
+
+.logo span {
+    color: #aebed1;
+    font-size: 11px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #d7e1ed;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--mint);
+}
+
+.language-btn {
+    padding: 10px 15px;
+    background: #243b57;
+    color: white;
+    border: 1px solid #3b526e;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 535px;
+    padding: 75px 8%;
+    background: linear-gradient(115deg, #101c32 0%, #183c5e 100%);
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 65px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: #42d6b0;
+    opacity: .06;
+    right: -100px;
+    top: -150px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    display: inline-block;
+    background: #42d6b01c;
+    color: #65ebc7;
+    border: 1px solid #42d6b044;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 4.2vw, 56px);
+    line-height: 1.15;
+    color: white;
+    margin: 0 0 22px;
+    letter-spacing: -1px;
+}
+
+.hero h1 span {
+    color: var(--mint);
+}
+
+.hero-content > p {
+    color: #c0cfdf;
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.primary-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--mint);
+    color: var(--navy);
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #65edc9;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.secondary-btn:hover {
+    color: var(--mint);
+}
+
+/* HERO STATISTICS CARD */
+
+.hero-card {
+    position: relative;
+    z-index: 1;
+    background: white;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px #00000025;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 750;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.live {
+    color: #159b7d;
+    background: #e5f8f1;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.stat-box {
+    padding: 16px 8px;
+    text-align: center;
+    background: #f5f8fb;
+    border-radius: 11px;
+}
+
+.stat-box h2 {
+    font-size: 27px;
+    margin: 0 0 8px;
+    color: var(--navy);
+}
+
+.stat-box p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.progress-section {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.progress-title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.progress-title b {
+    color: var(--mint-dark);
+}
+
+.progress {
+    height: 9px;
+    border-radius: 20px;
+    background: #e8edf2;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--mint);
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+/* SECTION HEADINGS */
+
+.report-section,
+.about-section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--mint-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: clamp(27px, 3vw, 35px);
+    margin: 0 0 12px;
+}
+
+.section-heading > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* REPORT FORM */
+
+.report-container {
+    max-width: 1120px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.55fr .8fr;
+    gap: 25px;
+    align-items: start;
+}
+
+#issueForm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 30px;
+    box-shadow: 0 7px 25px #14243a08;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.form-group textarea,
+.form-group input,
+.form-group select {
+    width: 100%;
+    border: 1px solid #dce4ed;
+    background: #fbfcfe;
+    border-radius: 10px;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: .2s;
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group textarea:focus,
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--mint-dark);
+    box-shadow: 0 0 0 3px #42d6b018;
+}
+
+.form-group textarea::placeholder,
+.form-group input::placeholder {
+    color: #a0acba;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field-help {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+/* MICROPHONE */
+
+#micButton {
+    width: 53px;
+    min-width: 53px;
+    height: auto;
+    border: 1px solid #dce4ed;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 21px;
+    background: #eaf8f4;
+    color: var(--navy);
+    transition: .2s;
+}
+
+#micButton:hover {
+    background: var(--mint);
+}
+
+#micButton:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* PHOTO PREVIEW */
+
+#evidencePhotos {
+    background: #f8fafc;
+    padding: 12px;
+}
+
+.photo-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* GPS */
+
+.gps-panel {
+    background: #f5faf9;
+    border: 1px solid #d9eee8;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.gps-btn {
+    background: var(--navy);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.gps-btn:hover {
+    background: #24496c;
+}
+
+.gps-clear {
+    display: block;
+    background: transparent;
+    color: #b94b53;
+    padding: 8px 0;
+    font-size: 11px;
+    margin-top: 5px;
+    text-decoration: underline;
+}
+
+/* SUBMIT */
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--mint);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    background: #65edc9;
+    transform: translateY(-2px);
+}
+
+/* AI CARD */
+
+.ai-card {
+    background: linear-gradient(150deg, #142b49, #1c4964);
+    border-radius: 17px;
+    padding: 27px 24px;
+    color: white;
+    position: sticky;
+    top: 105px;
+    box-shadow: 0 10px 28px #10243a18;
+}
+
+.ai-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #42d6b021;
+    font-size: 29px;
+    margin-bottom: 19px;
+}
+
+.ai-card h3 {
+    font-size: 19px;
+    margin: 0 0 13px;
+}
+
+.ai-card > p {
+    color: #c1d1e1;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.ai-feature {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 12px;
+    color: #e0eaf3;
+    margin: 17px 0;
+}
+
+.ai-feature span {
+    background: #42d6b022;
+    color: var(--mint);
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+    background: white;
+}
+
+.feature-grid {
+    max-width: 1120px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.feature-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px 20px;
+    transition: .25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #9ce9d5;
+    box-shadow: 0 9px 25px #14243a0b;
+}
+
+.feature-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 13px;
+    background: #e4f8f2;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.feature-card h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 23px;
+    color: white;
+}
+
+footer > p {
+    color: #afbed0;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff20;
+    padding-top: 18px;
+    margin-top: 20px;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .hero {
+        padding: 65px 6%;
+        gap: 30px;
+    }
+
+    .report-section,
+    .about-section {
+        padding: 65px 5%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 760px) {
+    .navbar {
+        position: relative;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        width: 100%;
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 6%;
+    }
+
+    .hero-card {
+        max-width: 550px;
+        width: 100%;
+    }
+
+    .report-container {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-card {
+        position: static;
+    }
+}
+
+@media(max-width: 500px) {
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .language-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 45px 5%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .stats {
+        gap: 6px;
+    }
+
+    .stat-box {
+        padding: 13px 4px;
+    }
+
+    .stat-box h2 {
+        font-size: 22px;
+    }
+
+    .stat-box p {
+        font-size: 10px;
+    }
+
+    .report-section,
+    .about-section {
+        padding: 50px 5%;
+    }
+
+    #issueForm {
+        padding: 19px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">🏛️</div>
+        <div>
+            <h2>CivicAI</h2>
+            <span>Citizen Development Intelligence</span>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#report">Report Issue</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="#about">About</a>
+        <button class="language-btn">🌐 English</button>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ✨ AI-Powered Civic Intelligence
+        </div>
+
+        <h1>
+            Empower Citizens.<br>
+            <span>Improve Communities.</span>
+        </h1>
+
+        <p>
+            CivicAI helps citizens report local problems and enables
+            communities to identify and prioritize important development
+            needs.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#report" class="primary-btn">
+                🚨 Report a Civic Issue
+            </a>
+
+            <a href="#about" class="secondary-btn">
+                Learn More →
+            </a>
+        </div>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="card-header">
+            <span>📊 Civic Overview</span>
+            <span class="live">● Live</span>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <h2 id="homeTotalReports">0</h2>
+                <p>Total Reports</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="homeResolvedReports">0</h2>
+                <p>Resolved</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="homeHighPriorityReports">0</h2>
+                <p>High Priority</p>
+            </div>
+
+        </div>
+
+        <div class="progress-section">
+
+            <div class="progress-title">
+                <span>Community Response</span>
+                <b id="homeResponsePercentage">0%</b>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REPORT SECTION -->
+
+<section class="report-section" id="report">
+
+    <div class="section-heading">
+
+        <span class="section-label">CIVIC ISSUE REPORTING</span>
+
+        <h2>Tell Us About Your Problem</h2>
+
+        <p>
+            Your report helps identify problems and improve your community.
+        </p>
+
+    </div>
+
+
+    <div class="report-container">
+
+        <form id="issueForm">
+
+            <div class="form-group">
+
+                <label for="problem">Describe your problem</label>
+
+                <div style="display:flex; gap:10px; align-items:stretch;">
+
+                    <textarea
+                        id="problem"
+                        placeholder="Example: The road near our village hospital is damaged..."
+                        required
+                        style="flex:1;">
+                    </textarea>
+
+                    <button
+                        type="button"
+                        id="micButton"
+                        title="Speak your problem">
+                        🎤
+                    </button>
+
+                </div>
+
+                <p id="micStatus" class="field-help"
+                   role="status" aria-live="polite"></p>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="language">Language</label>
+
+                    <select id="language">
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Marathi">Marathi</option>
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="location">📍 Location</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter your city / village"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO EVIDENCE -->
+
+            <div class="form-group">
+
+                <label for="evidencePhotos">
+                    📷 Photo Evidence (Optional)
+                </label>
+
+                <input
+                    type="file"
+                    id="evidencePhotos"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple>
+
+                <p class="field-help">
+                    Attach up to 4 photos (JPEG, PNG or WebP; maximum 5 MB each).
+                </p>
+
+                <div id="photoPreview" class="photo-preview"></div>
+
+            </div>
+
+
+            <!-- GPS LOCATION -->
+
+            <div class="form-group gps-panel">
+
+                <label>🛰️ GPS Location (Optional)</label>
+
+                <button
+                    type="button"
+                    id="captureGps"
+                    class="gps-btn">
+                    Use My Current Location
+                </button>
+
+                <p id="gpsStatus" class="field-help" role="status">
+                    GPS not captured. You can still enter your city or village above.
+                </p>
+
+                <button
+                    type="button"
+                    id="clearGps"
+                    class="gps-clear">
+                    Clear GPS coordinates
+                </button>
+
+                <input type="hidden" id="latitude">
+                <input type="hidden" id="longitude">
+                <input type="hidden" id="gpsAccuracy">
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+                🚀 Submit Civic Issue
+            </button>
+
+        </form>
+
+
+        <!-- AI CARD -->
+
+        <div class="ai-card">
+
+            <div class="ai-icon">🤖</div>
+
+            <h3>AI-Assisted Analysis</h3>
+
+            <p>
+                CivicAI can analyze reported problems and help classify
+                them according to category and priority.
+            </p>
+
+            <div class="ai-feature">
+                <span>✓</span>
+                Problem Categorization
+            </div>
+
+            <div class="ai-feature">
+                <span>✓</span>
+                Severity Assessment
+            </div>
+
+            <div class="ai-feature">
+                <span>✓</span>
+                Priority Identification
+            </div>
+
+            <div class="ai-feature">
+                <span>✓</span>
+                Location-Based Analysis
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="section-heading">
+
+        <span class="section-label">ABOUT CIVICAI</span>
+
+        <h2>Building Better Communities Together</h2>
+
+        <p>
+            CivicAI provides a simple platform for citizens to communicate
+            local development issues and support data-driven civic
+            decision-making.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Easy Reporting</h3>
+            <p>
+                Report civic problems quickly using a simple interface.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Analysis</h3>
+            <p>
+                Analyze complaints based on category and severity.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Location Awareness</h3>
+            <p>
+                Understand where civic problems are occurring.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Data Insights</h3>
+            <p>
+                Organize citizen reports for better decision-making.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        🏛️ <b>CivicAI</b>
+    </div>
+
+    <p>Citizen Development Intelligence Platform</p>
+
+    <p class="copyright">
+        © 2026 CivicAI. Built for smarter communities.
+    </p>
+
+</footer>
+
+
+<!-- EXISTING PROJECT JAVASCRIPT -->
+
+<script src="script.js?v=3"></script>
+
+
+<!-- VOICE INPUT -->
+
+<script>
+
+const micButton = document.getElementById("micButton");
+const problemInput = document.getElementById("problem");
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    let isListening = false;
+
+    micButton.addEventListener("click", function () {
+
+        if (isListening) return;
+
+        try {
+            recognition.start();
+            isListening = true;
+
+            micButton.textContent = "🔴";
+            micButton.title = "Listening...";
+
+            document.getElementById("micStatus").textContent =
+                "Listening... Please speak clearly.";
+
+        } catch (error) {
+            console.error("Microphone start error:", error);
+        }
+
+    });
+
+
+    recognition.onresult = function (event) {
+
+        const transcript = event.results[0][0].transcript;
+
+        problemInput.value = transcript;
+
+        micButton.textContent = "🎤";
+        micButton.title = "Speak your problem";
+
+        document.getElementById("micStatus").textContent =
+            "Voice captured successfully.";
+
+    };
+
+
+    recognition.onerror = function (event) {
+
+        console.error("Speech recognition error:", event.error);
+
+        micButton.textContent = "🎤";
+        micButton.title = "Speak your problem";
+
+        document.getElementById("micStatus").textContent =
+            "Speech recognition error: " + event.error;
+
+        if (event.error === "not-allowed") {
+            alert("Microphone permission is blocked. Please allow microphone access for this website.");
+        } else if (event.error === "no-speech") {
+            alert("No speech detected. Please speak clearly after clicking the microphone.");
+        } else if (event.error === "audio-capture") {
+            alert("No microphone was detected. Please check your microphone connection.");
+        } else if (event.error === "network") {
+            alert("Speech recognition requires a network connection.");
+        }
+
+    };
+
+
+    recognition.onend = function () {
+
+        isListening = false;
+
+        micButton.textContent = "🎤";
+        micButton.title = "Speak your problem";
+
+    };
+
+} else {
+
+    micButton.disabled = true;
+    micButton.title = "Speech recognition is not supported in this browser.";
+
+    document.getElementById("micStatus").textContent =
+        "Voice recognition is not supported in this browser.";
+
+}
+
+</script>
+
+
+<!-- LIVE CIVIC STATISTICS -->
+
+<script>
+
+async function loadHomeStatistics() {
+
+    try {
+
+        const response = await fetch("/api/reports");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to load civic statistics."
+            );
+        }
+
+        document.getElementById("homeTotalReports").textContent =
+            data.total_reports;
+
+        document.getElementById("homeResolvedReports").textContent =
+            data.resolved;
+
+        document.getElementById("homeHighPriorityReports").textContent =
+            data.high_priority;
+
+        let responsePercentage = 0;
+
+        if (data.total_reports > 0) {
+            responsePercentage = Math.round(
+                (data.resolved / data.total_reports) * 100
+            );
+        }
+
+        document.getElementById("homeResponsePercentage").textContent =
+            responsePercentage + "%";
+
+        document.querySelector(".progress-bar").style.width =
+            responsePercentage + "%";
+
+    } catch (error) {
+
+        console.error("Homepage statistics error:", error);
+
+    }
+
+}
+
+loadHomeStatistics();
+
+</script>
+
+</body>
+</html>

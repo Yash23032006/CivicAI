@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicAI | Government Agent Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.agent-login-page {
+            margin: 0;
+            min-height: 100vh;
+            background: #101827;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .agent-login-wrapper {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            align-items: center;
+            gap: 55px;
+            max-width: 1450px;
+            margin: auto;
+            padding: 55px 7%;
+        }
+
+        /* LEFT BRANDING */
+
+        .agent-brand-panel {
+            max-width: 570px;
+        }
+
+        .agent-brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 65px;
+        }
+
+        .agent-brand-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            background: #203b43;
+            border: 1px solid #397b72;
+            border-radius: 15px;
+            font-size: 27px;
+        }
+
+        .agent-brand h2 {
+            color: #75d9c0;
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .agent-brand span {
+            color: #aab8c9;
+            font-size: 12px;
+        }
+
+        .agent-tag {
+            display: inline-block;
+            padding: 9px 14px;
+            border: 1px solid #32665f;
+            border-radius: 30px;
+            color: #83dfc7;
+            background: #19332f;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .agent-brand-panel h1 {
+            color: #ffffff;
+            font-size: clamp(36px, 4.5vw, 57px);
+            line-height: 1.15;
+            margin: 24px 0;
+        }
+
+        .agent-brand-panel h1 span {
+            color: #72d8be;
+        }
+
+        .agent-description {
+            color: #b0bdcc;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 490px;
+        }
+
+        .agent-features {
+            margin-top: 38px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .agent-feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .agent-feature-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #1d3440;
+            font-size: 20px;
+        }
+
+        .agent-feature h3 {
+            color: #ffffff;
+            margin: 0 0 5px;
+            font-size: 14px;
+        }
+
+        .agent-feature p {
+            color: #9eacbd;
+            margin: 0;
+            font-size: 12px;
+        }
+
+        /* RIGHT LOGIN CARD */
+
+        .agent-login-card {
+            background: #ffffff;
+            color: #172337;
+            padding: 42px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 490px;
+            margin: auto;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+        }
+
+        .agent-back-link {
+            color: #168d77;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .agent-login-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            background: #e3f7f1;
+            border-radius: 15px;
+            font-size: 28px;
+            margin: 30px 0 18px;
+        }
+
+        .agent-login-card h2 {
+            color: #15243a;
+            font-size: 27px;
+            margin: 0 0 9px;
+        }
+
+        .agent-login-subtitle {
+            color: #7b8999;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .agent-input-group {
+            margin-bottom: 21px;
+        }
+
+        .agent-input-group label {
+            display: block;
+            color: #26384d;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .agent-input-group input {
+            width: 100%;
+            height: 49px;
+            border: 1px solid #dce5ec;
+            border-radius: 9px;
+            padding: 0 14px;
+            background: #f9fbfc;
+            color: #172337;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .agent-input-group input:focus {
+            border-color: #39b99c;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(57,185,156,0.12);
+        }
+
+        .agent-password-wrap {
+            position: relative;
+        }
+
+        .agent-password-wrap input {
+            padding-right: 65px;
+        }
+
+        .agent-password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #168d77;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .agent-submit-btn {
+            width: 100%;
+            height: 51px;
+            border: none;
+            border-radius: 9px;
+            background: #159c82;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .agent-submit-btn:hover {
+            background: #107c69;
+            transform: translateY(-2px);
+        }
+
+        .agent-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            min-height: 20px;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        .agent-account-links {
+            border-top: 1px solid #e9eef2;
+            margin-top: 23px;
+            padding-top: 19px;
+            text-align: center;
+        }
+
+        .agent-account-links p {
+            color: #718096;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .agent-account-links a {
+            color: #159c82;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .agent-security-note {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: #eff8f5;
+            border-radius: 9px;
+            padding: 13px;
+            margin-top: 23px;
+        }
+
+        .agent-security-note span {
+            font-size: 18px;
+        }
+
+        .agent-security-note p {
+            color: #527568;
+            font-size: 11px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .agent-footer {
+            color: #8293a8;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .agent-login-wrapper {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 35px 6%;
+            }
+
+            .agent-brand-panel {
+                max-width: 650px;
+                margin: auto;
+            }
+
+            .agent-brand {
+                margin-bottom: 35px;
+            }
+
+            .agent-brand-panel h1 {
+                font-size: 38px;
+            }
+
+            .agent-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .agent-login-wrapper {
+                padding: 25px 5%;
+            }
+
+            .agent-brand-panel h1 {
+                font-size: 31px;
+            }
+
+            .agent-description {
+                font-size: 14px;
+            }
+
+            .agent-features {
+                grid-template-columns: 1fr;
+            }
+
+            .agent-login-card {
+                padding: 27px 21px;
+            }
+
+            .agent-login-card h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body class="agent-login-page">
+
+    <main class="agent-login-wrapper">
+
+        <!-- LEFT BRANDING SECTION -->
+
+        <section class="agent-brand-panel">
+
+            <div class="agent-brand">
+                <div class="agent-brand-icon">🏛️</div>
+
+                <div>
+                    <h2>CivicAI</h2>
+                    <span>Citizen Development Intelligence</span>
+                </div>
+            </div>
+
+            <span class="agent-tag">
+                GOVERNMENT OPERATIONS PORTAL
+            </span>
+
+            <h1>
+                Empowering Better
+                <span>City Governance.</span>
+            </h1>
+
+            <p class="agent-description">
+                Access the CivicAI Government Agent Portal to monitor
+                citizen complaints, manage civic issues, track resolutions
+                and improve public service delivery.
+            </p>
+
+            <div class="agent-features">
+
+                <div class="agent-feature">
+                    <div class="agent-feature-icon">📊</div>
+                    <div>
+                        <h3>Complaint Analytics</h3>
+                        <p>Monitor reports and issue statistics.</p>
+                    </div>
+                </div>
+
+                <div class="agent-feature">
+                    <div class="agent-feature-icon">📍</div>
+                    <div>
+                        <h3>City-wise Monitoring</h3>
+                        <p>View civic issues across different locations.</p>
+                    </div>
+                </div>
+
+                <div class="agent-feature">
+                    <div class="agent-feature-icon">⚡</div>
+                    <div>
+                        <h3>Priority Management</h3>
+                        <p>Identify and manage urgent complaints.</p>
+                    </div>
+                </div>
+
+                <div class="agent-feature">
+                    <div class="agent-feature-icon">✅</div>
+                    <div>
+                        <h3>Resolution Tracking</h3>
+                        <p>Track complaint progress and outcomes.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="agent-footer">
+                CivicAI | Smart Citizen Grievance Management System
+            </p>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+
+        <section class="agent-login-card">
+
+            <a href="index.html" class="agent-back-link">
+                ← Back to Home
+            </a>
+
+            <div class="agent-login-icon">🔐</div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="agent-login-subtitle">
+                Government Agent Sign In<br>
+                Enter your registered credentials to continue.
+            </p>
+
+            <form id="agentLoginForm">
+
+                <div class="agent-input-group">
+                    <label for="email">Official Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="agent@department.gov.in"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="agent-input-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="agent-password-wrap">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="agent-password-toggle"
+                            id="togglePassword">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="agent-submit-btn">
+                    Sign In to Government Portal →
+                </button>
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="agent-account-links">
+
+                <p>
+                    New Government Agent?
+                    <a href="government-agent-signup.html">
+                        Create Account
+                    </a>
+                </p>
+
+                <p>
+                    Citizen Account?
+                    <a href="login.html">
+                        Citizen Login
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="agent-security-note">
+                <span>🛡️</span>
+                <p>
+                    Secure portal access. Use your registered credentials
+                    and do not share your password with anyone.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // PASSWORD VISIBILITY
+
+        document.getElementById("togglePassword")
+            .addEventListener("click", function () {
+
+                const password =
+                    document.getElementById("password");
+
+                if (password.type === "password") {
+                    password.type = "text";
+                    this.textContent = "Hide";
+                } else {
+                    password.type = "password";
+                    this.textContent = "Show";
+                }
+
+            });
+
+
+        // GOVERNMENT AGENT LOGIN
+
+        document.getElementById("agentLoginForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const message =
+                    document.getElementById("message");
+
+                const button =
+                    this.querySelector('button[type="submit"]');
+
+                const payload = {
+                    email: document.getElementById("email").value.trim(),
+                    password: document.getElementById("password").value
+                };
+
+                message.style.color = "#718096";
+                message.textContent = "Checking your account...";
+
+                button.disabled = true;
+                button.textContent = "Signing in...";
+
+                try {
+
+                    const response = await fetch(
+                        "/api/government-agent/login",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(payload)
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+
+                        message.style.color = "#d64545";
+
+                        message.textContent =
+                            result.message ||
+                            "Login failed. Please try again.";
+
+                        return;
+                    }
+
+                    sessionStorage.setItem(
+                        "governmentAgent",
+                        JSON.stringify(result.agent)
+                    );
+
+                    message.style.color = "#159c82";
+
+                    message.textContent =
+                        "Login successful! Opening dashboard...";
+
+                    setTimeout(() => {
+
+                        window.location.href =
+                            "government-agent-dashboard.html";
+
+                    }, 700);
+
+                } catch (error) {
+
+                    console.error("Agent login error:", error);
+
+                    message.style.color = "#d64545";
+
+                    message.textContent =
+                        "Could not connect to the server. Please try again.";
+
+                } finally {
+
+                    button.disabled = false;
+
+                    button.textContent =
+                        "Sign In to Government Portal →";
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

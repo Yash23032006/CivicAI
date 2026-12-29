@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicAI | Government Agent Dashboard</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+<style>
+:root {
+    --navy: #101c32;
+    --navy-light: #172b49;
+    --mint: #42d6b0;
+    --mint-dark: #16a985;
+    --text: #18263c;
+    --muted: #718096;
+    --bg: #f3f6fa;
+    --border: #e5ebf2;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+    min-height: 78px;
+    background: var(--navy);
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--mint);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.brand h1 {
+    font-size: 21px;
+    margin: 0;
+    letter-spacing: .3px;
+}
+
+.brand p {
+    color: #aebed1;
+    margin: 4px 0 0;
+    font-size: 12px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-label {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-right: 8px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: 650;
+    font-family: inherit;
+    transition: .2s ease;
+}
+
+.logout {
+    background: #e84d5b;
+    color: white;
+    padding: 11px 19px;
+    border-radius: 9px;
+}
+
+.logout:hover {
+    background: #cc3444;
+    transform: translateY(-1px);
+}
+
+/* MAIN CONTENT */
+
+main {
+    width: 90%;
+    max-width: 1450px;
+    margin: 28px auto 50px;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #142c4c, #204b70);
+    border-radius: 18px;
+    padding: 30px 34px;
+    color: white;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(16, 28, 50, .10);
+}
+
+.welcome::after {
+    content: "🏛️";
+    position: absolute;
+    right: 55px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 85px;
+    opacity: .13;
+}
+
+.welcome-tag {
+    display: inline-block;
+    background: rgba(66, 214, 176, .16);
+    color: #65edc9;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+.welcome p {
+    color: #d2deeb;
+    line-height: 1.7;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* STATISTICS */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 30px 0 16px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.section-heading p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 21px;
+    min-height: 135px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, .035);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(15, 23, 42, .08);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.stat-label {
+    color: #718096;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.stat-card h2 {
+    font-size: 31px;
+    margin: 0;
+    color: var(--text);
+}
+
+.total .stat-icon { background: #e7efff; }
+.pending .stat-icon { background: #fff3d8; }
+.progress .stat-icon { background: #e5f0ff; }
+.resolved .stat-icon { background: #dcf8ed; }
+
+.total { border-top: 3px solid #5489ed; }
+.pending { border-top: 3px solid #f1b84b; }
+.progress { border-top: 3px solid #5798ec; }
+.resolved { border-top: 3px solid #36bd8e; }
+
+/* PANELS */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, .035);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 7px 0 0;
+}
+
+.panel-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #e7f8f3;
+    font-size: 20px;
+}
+
+/* FILTERS */
+
+.filters {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 13px;
+    margin: 22px 0 16px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap input,
+.filters select {
+    width: 100%;
+    height: 45px;
+    padding: 0 14px;
+    border: 1px solid #dce4ed;
+    border-radius: 9px;
+    background: #fbfcfe;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    font-family: inherit;
+}
+
+.input-wrap input:focus,
+.filters select:focus {
+    border-color: var(--mint-dark);
+    box-shadow: 0 0 0 3px rgba(66, 214, 176, .12);
+}
+
+.refresh {
+    background: var(--navy);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.refresh:hover {
+    background: #24496c;
+}
+
+.refresh:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* MESSAGES */
+
+#message {
+    padding: 12px 15px;
+    border-radius: 9px;
+    background: #eff8f6;
+    color: #167b64;
+    font-size: 13px;
+    margin: 17px 0 10px;
+}
+
+#error {
+    color: #c03948;
+    font-size: 13px;
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f5f8fb;
+    color: #53647b;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .55px;
+    font-weight: 700;
+}
+
+th, td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #edf1f5;
+    text-align: left;
+    vertical-align: top;
+    font-size: 12px;
+}
+
+td {
+    color: #34445a;
+    line-height: 1.6;
+}
+
+tbody tr:hover {
+    background: #f8fbfc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #e9edf2;
+    color: #53647b;
+}
+
+.status.pending {
+    background: #fff2d5;
+    color: #9b650b;
+}
+
+.status.in-progress {
+    background: #e3efff;
+    color: #2462b3;
+}
+
+.status.resolved {
+    background: #def7eb;
+    color: #137b53;
+}
+
+td a {
+    color: #168b75;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+td a:hover {
+    text-decoration: underline;
+}
+
+#resultCount {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 15px 0 0;
+}
+
+/* MAP */
+
+.map-panel {
+    margin-bottom: 30px;
+}
+
+#map {
+    height: 420px;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-top: 17px;
+    z-index: 1;
+}
+
+#mapMessage {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #8491a3;
+    font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+    main {
+        width: 94%;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .topbar {
+        padding: 15px 4%;
+    }
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .admin-label {
+        display: none;
+    }
+
+    main {
+        margin-top: 18px;
+    }
+
+    .welcome {
+        padding: 25px 22px;
+    }
+
+    .welcome h2 {
+        font-size: 22px;
+    }
+
+    .welcome::after {
+        right: 15px;
+        font-size: 55px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+        min-height: 120px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    #map {
+        height: 330px;
+    }
+}
+
+@media (max-width: 380px) {
+    .brand p {
+        font-size: 10px;
+    }
+
+    .logout {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">🏛️</div>
+        <div>
+            <h1>CivicAI</h1>
+            <p>Government Operations Portal</p>
+        </div>
+    </div>
+
+    <div class="nav-actions">
+        <span class="admin-label">Government Agent Portal</span>
+        <button class="logout" id="logoutBtn">↪ Logout</button>
+    </div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <span class="welcome-tag">GOVERNMENT AGENT DASHBOARD</span>
+        <h2 id="welcomeName">Welcome, Government Agent!</h2>
+        <p id="agentDetails">Loading agent information...</p>
+    </section>
+
+    <div class="section-heading">
+        <div>
+            <h2>Dashboard Overview</h2>
+            <p>Summary of citizen complaints and their current status.</p>
+        </div>
+    </div>
+
+    <section class="stats">
+
+        <div class="stat-card total">
+            <div class="stat-top">
+                <span class="stat-label">Total Complaints</span>
+                <span class="stat-icon">📋</span>
+            </div>
+            <h2 id="totalCount">—</h2>
+        </div>
+
+        <div class="stat-card pending">
+            <div class="stat-top">
+                <span class="stat-label">Pending Complaints</span>
+                <span class="stat-icon">⏳</span>
+            </div>
+            <h2 id="pendingCount">—</h2>
+        </div>
+
+        <div class="stat-card progress">
+            <div class="stat-top">
+                <span class="stat-label">In Progress</span>
+                <span class="stat-icon">⚙️</span>
+            </div>
+            <h2 id="progressCount">—</h2>
+        </div>
+
+        <div class="stat-card resolved">
+            <div class="stat-top">
+                <span class="stat-label">Resolved Complaints</span>
+                <span class="stat-icon">✓</span>
+            </div>
+            <h2 id="resolvedCount">—</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Citizen Complaints</h2>
+                <p>Monitor, search and review complaints submitted by citizens.</p>
+            </div>
+            <div class="panel-icon">📋</div>
+        </div>
+
+        <div class="filters">
+
+            <div class="input-wrap">
+                <input id="searchInput" type="search"
+                    placeholder="🔍 Search problem, ID or location">
+            </div>
+
+            <select id="cityFilter">
+                <option value="">All Cities / Locations</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+            </select>
+
+        </div>
+
+        <button class="refresh" id="refreshBtn">↻ Refresh Reports</button>
+
+        <div id="message">Loading complaints...</div>
+        <p id="error"></p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Problem</th>
+                        <th>Location</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Evidence</th>
+                    </tr>
+                </thead>
+                <tbody id="reportsBody"></tbody>
+            </table>
+        </div>
+
+        <p id="resultCount"></p>
+
+    </section>
+
+    <section class="panel map-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Complaint Location Map</h2>
+                <p>Geographical view of complaints with available GPS coordinates.</p>
+            </div>
+            <div class="panel-icon">📍</div>
+        </div>
+
+        <div id="map"></div>
+        <p id="mapMessage"><small>Loading map...</small></p>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    CivicAI | Smart Citizen Complaint Monitoring System
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+<script>
+const API_BASE = window.location.origin;
+let agent = null;
+let allReports = [];
+let map = null;
+let markers = null;
+
+try {
+    agent = JSON.parse(sessionStorage.getItem("governmentAgent") || "null");
+} catch (e) {
+    agent = null;
+}
+
+if (!agent) {
+    window.location.replace("government-agent-login.html");
+} else {
+    document.getElementById("welcomeName").textContent =
+        "Welcome, " + (agent.full_name || "Government Agent") + "!";
+
+    document.getElementById("agentDetails").textContent =
+        "Department: " + (agent.department || "Not specified") +
+        " | Employee ID: " + (agent.employee_id || "Not specified") +
+        " | Email: " + (agent.email || "Not specified");
+}
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    sessionStorage.removeItem("governmentAgent");
+    window.location.replace("government-agent-login.html");
+});
+
+function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[c]);
+}
+
+function normalizedStatus(value) {
+    return String(value || "").trim().toLowerCase().replace(/[_-]+/g, " ");
+}
+
+function dateText(value) {
+    if (!value) return "—";
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+        ? safe(value)
+        : safe(date.toLocaleDateString());
+}
+
+function updateStatistics(reports) {
+    document.getElementById("totalCount").textContent = reports.length;
+
+    document.getElementById("pendingCount").textContent =
+        reports.filter(r => normalizedStatus(r.status) === "pending").length;
+
+    document.getElementById("progressCount").textContent =
+        reports.filter(r => normalizedStatus(r.status) === "in progress").length;
+
+    document.getElementById("resolvedCount").textContent =
+        reports.filter(r => normalizedStatus(r.status) === "resolved").length;
+}
+
+function updateCityOptions() {
+    const select = document.getElementById("cityFilter");
+    const previous = select.value;
+
+    const cities = [...new Set(allReports
+        .map(r => String(r.location || "").trim())
+        .filter(Boolean))].sort((a, b) => a.localeCompare(b));
+
+    select.replaceChildren(new Option("All Cities / Locations", ""));
+
+    cities.forEach(city => select.add(new Option(city, city)));
+
+    if (cities.includes(previous)) {
+        select.value = previous;
+    }
+}
+
+function renderReports() {
+    const search = document.getElementById("searchInput").value.trim().toLowerCase();
+    const city = document.getElementById("cityFilter").value.toLowerCase();
+    const status = document.getElementById("statusFilter").value;
+
+    // Apply search, location and status filters together.
+    const finalFiltered = allReports.filter(r => {
+        const searchable = [
+            r.id,
+            r.problem,
+            r.location,
+            r.category,
+            r.citizen_email
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search) &&
+            (!city || String(r.location || "").toLowerCase() === city) &&
+            (!status || normalizedStatus(r.status) === status);
+    });
+
+    const body = document.getElementById("reportsBody");
+
+    if (!finalFiltered.length) {
+        body.innerHTML =
+            '<tr><td colspan="8">No matching complaints found.</td></tr>';
+    } else {
+        body.innerHTML = finalFiltered.map(r => {
+            const s = normalizedStatus(r.status);
+
+            const statusClass = s === "pending" ? "pending" :
+                s === "in progress" ? "in-progress" :
+                s === "resolved" ? "resolved" : "";
+
+            const photos = Array.isArray(r.evidence_photos)
+                ? r.evidence_photos
+                : [];
+
+            const links = photos.map((p, i) => {
+                const url = typeof p === "object" && p ? p.view_url : "";
+
+                return url
+                    ? '<a href="' + safe(url) +
+                      '" target="_blank" rel="noopener noreferrer">Photo ' +
+                      (i + 1) + '</a>'
+                    : "";
+            }).filter(Boolean).join("<br>");
+
+            const priority = Number(r.priority_score || 0);
+
+            return `<tr>
+                <td>${safe(r.id || "—")}</td>
+                <td>${safe(r.problem || "—")}</td>
+                <td>${safe(r.location || "—")}</td>
+                <td>${safe(r.category || "Uncategorized")}</td>
+                <td>${priority ? priority + "/100" : "—"}</td>
+                <td>
+                    <span class="status ${statusClass}">
+                        ${safe(r.status || "Unknown")}
+                    </span>
+                </td>
+                <td>${dateText(r.created_at)}</td>
+                <td>${links || "—"}</td>
+            </tr>`;
+        }).join("");
+    }
+
+    document.getElementById("resultCount").textContent =
+        `Showing ${finalFiltered.length} of ${allReports.length} complaints.`;
+
+    updateMap(allReports);
+}
+
+function initMap() {
+    const mapMessage = document.getElementById("mapMessage");
+
+    if (!window.L) {
+        mapMessage.textContent =
+            "Map library could not load. Check your internet connection.";
+        return;
+    }
+
+    map = L.map("map").setView([18.5204, 73.8567], 10);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+
+    markers = L.markerClusterGroup({
+        showCoverageOnHover: false,
+        spiderfyOnMaxZoom: true,
+        zoomToBoundsOnClick: true,
+        disableClusteringAtZoom: 17,
+        maxClusterRadius: 50
+    });
+
+    map.addLayer(markers);
+
+    mapMessage.textContent =
+        "Showing GPS-tagged complaints when available.";
+}
+
+function updateMap(reports) {
+    const mapMessage = document.getElementById("mapMessage");
+
+    if (!map || !markers) return;
+
+    markers.clearLayers();
+
+    const gpsReports = reports.filter(r => {
+        const lat = Number(r.latitude);
+        const lon = Number(r.longitude);
+
+        return r.latitude !== null &&
+            r.longitude !== null &&
+            r.latitude !== "" &&
+            r.longitude !== "" &&
+            Number.isFinite(lat) &&
+            Number.isFinite(lon) &&
+            Math.abs(lat) <= 90 &&
+            Math.abs(lon) <= 180;
+    });
+
+    gpsReports.forEach(r => {
+        const lat = Number(r.latitude);
+        const lon = Number(r.longitude);
+
+        const marker = L.marker([lat, lon]);
+
+        marker.bindPopup(`
+            <div style="min-width:190px">
+                <h3>Complaint ${safe(r.id)}</h3>
+                <p><b>Problem:</b> ${safe(r.problem)}</p>
+                <p><b>Location:</b> ${safe(r.location)}</p>
+                <p><b>Category:</b> ${safe(r.category)}</p>
+                <p><b>Severity:</b> ${safe(r.severity)}</p>
+                <p><b>Priority:</b> ${safe(r.priority_score)}/100</p>
+                <p><b>Status:</b> ${safe(r.status)}</p>
+            </div>
+        `);
+
+        marker.bindTooltip(safe(r.id || "Complaint"), {
+            permanent: true,
+            direction: "top",
+            offset: [0, -12]
+        });
+
+        markers.addLayer(marker);
+    });
+
+    if (gpsReports.length > 0) {
+        map.fitBounds(markers.getBounds(), {
+            padding: [40, 40],
+            maxZoom: 14
+        });
+
+        mapMessage.textContent =
+            "GPS complaints displayed: " + gpsReports.length +
+            " out of " + reports.length + " total complaints.";
+
+    } else {
+        map.setView([18.5204, 73.8567], 10);
+
+        mapMessage.textContent =
+            "No GPS-tagged complaints available.";
+    }
+}
+
+async function loadReports() {
+    const message = document.getElementById("message");
+    const error = document.getElementById("error");
+    const button = document.getElementById("refreshBtn");
+
+    message.style.display = "block";
+    message.textContent = "Loading complaints...";
+    error.textContent = "";
+    button.disabled = true;
+
+    try {
+        const response = await fetch(
+            API_BASE + "/api/government-agent/reports"
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(data.message || "Unable to load complaints.");
+        }
+
+        allReports = Array.isArray(data.reports) ? data.reports : [];
+
+        updateStatistics(allReports);
+        updateCityOptions();
+        renderReports();
+
+        message.textContent = allReports.length
+            ? "Complaints loaded successfully."
+            : "No complaints have been submitted yet.";
+
+    } catch (e) {
+        message.textContent = "Could not load complaints.";
+
+        error.textContent = e.message +
+            " Check Flask backend, API route and Supabase connection.";
+
+    } finally {
+        button.disabled = false;
+    }
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input", renderReports);
+
+document.getElementById("cityFilter")
+    .addEventListener("change", renderReports);
+
+document.getElementById("statusFilter")
+    .addEventListener("change", renderReports);
+
+document.getElementById("refreshBtn")
+    .addEventListener("click", loadReports);
+
+if (agent) {
+    initMap();
+    loadReports();
+}
+</script>
+
+</body>
+</html>
