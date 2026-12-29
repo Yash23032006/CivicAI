@@ -1,162 +1,190 @@
-CivicAI – Citizen Development Intelligence
+# CivicAI – Citizen Development Intelligence
 
-CivicAI is a web-based civic issue reporting and intelligence platform designed to help citizens report local problems and track their requests.
+**AI-Assisted Civic Issue Reporting & Intelligence Platform**
 
-Features
+CivicAI is a web-based civic issue reporting and intelligence platform designed to connect citizens with government authorities. It enables citizens to report local problems, track their requests, and access a transparent reporting experience through an interactive dashboard.
 
-Citizen registration and login
+The platform uses AI-assisted issue analysis, location-based intelligence, severity assessment, and priority scoring to help organize civic complaints and support more efficient digital governance.
 
-Civic issue reporting
+## Key Features
 
-Location-based issue reporting
+### Citizen Module
+- Citizen registration and login.
+- Submit civic complaints and report local problems.
+- Location-based issue reporting.
+- English voice-based issue input.
+- AI-assisted issue classification.
+- Severity analysis and priority score calculation.
+- Track submitted complaints through My Reports.
+- View report IDs and request statuses.
 
-English voice-based issue input
+### Government Agent Module
+- Government-agent registration and login.
+- Dedicated government-agent dashboard.
+- Access and review submitted civic complaints.
+- View city-based civic reports.
+- Monitor complaint information and request status.
 
-AI-assisted rule-based issue classification
+### AI & Civic Intelligence
+- Rule-based AI-assisted issue classification.
+- Automatic identification of civic issue categories.
+- Severity assessment.
+- Priority score calculation.
+- Duplicate issue analysis.
+- Location-based civic intelligence.
+- City-wise civic issue insights.
+- Dashboard statistics and report summaries.
 
-Severity analysis
+### Voice-Based Reporting
+- English speech recognition.
+- Browser-based voice input using the Web Speech API.
+- Convert spoken civic complaints into text for reporting.
 
-Priority score calculation
+## 7 Core Modules
 
-Dashboard with civic report statistics
+1. **Citizen Registration & Login** – Citizen account creation and authentication.
+2. **Civic Issue Reporting** – Submit civic complaints with relevant details and location.
+3. **AI Issue Classification** – Identify and categorize reported civic issues.
+4. **Severity & Priority Analysis** – Assess issue severity and calculate priority scores.
+5. **Location-Based Civic Intelligence** – Analyze and organize complaints using geographical information.
+6. **Citizen Request Management & Tracking** – Track reports, report IDs, and complaint statuses.
+7. **Voice-Based Issue Reporting** – Submit complaints using English voice input.
 
-City-based civic intelligence
+## Technology Stack
 
-Citizen request tracking through My Reports
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
 
-Report ID and request status
+### Backend
+- Python
+- Flask
+- Flask-CORS
+- REST API
 
-7 Core Modules
+### AI & Intelligence
+- Rule-based AI-assisted classification
+- Google Gemini API integration
+- Severity analysis
+- Priority scoring
+- Duplicate issue analysis
+- Location-based analysis
 
-Citizen Registration & Login
+### Database & Storage
+- Supabase
+- JSON-based citizen account storage
+- CSV-based local data storage
+- Supabase Storage for complaint evidence
 
-Civic Issue Reporting
+### Voice Input
+- Web Speech API
+- English Speech Recognition
 
-AI Issue Classification
+## Project Structure
 
-Severity & Priority Analysis
-
-Location-Based Civic Intelligence
-
-Citizen Request Management & Tracking
-
-Voice-Based Issue Reporting
-
-Technology Stack
-
-Frontend
-
-HTML5
-
-CSS3
-
-JavaScript
-
-Backend
-
-Python
-
-Flask
-
-Flask-CORS
-
-REST API
-
-AI / Intelligence
-
-Rule-based AI-assisted classification
-
-Severity analysis
-
-Priority scoring
-
-Location-based analysis
-
-Data Storage
-
-JSON
-
-CSV
-
-Voice Input
-
-Web Speech API
-
-English Speech Recognition
-
-Project Structure
-
+```text
 CivicAI/
 │
 ├── backend.py
+├── config.py
 ├── requirements.txt
+├── pyproject.toml
 ├── README.md
 ├── .gitignore
-├── users.json
-├── citizen_requests.csv
+│
+├── routes/
+│   ├── __init__.py
+│   ├── auth_routes.py
+│   ├── government_agent_routes.py
+│   └── report_routes.py
+│
+├── services/
+│   ├── __init__.py
+│   ├── user_service.py
+│   ├── ai_assessment.py
+│   ├── issue_analysis.py
+│   └── report_identity.py
 │
 └── frontend/
     ├── index.html
-    ├── dashboard.html
     ├── login.html
     ├── signup.html
+    ├── dashboard.html
+    ├── gov-agent-dashboard.html
+    ├── government-agent-dashboard.html
+    ├── government-agent-login.html
+    ├── government-agent-signup.html
     ├── script.js
     └── style.css
+```
 
-How to Run
+## Installation & Setup
 
-1. Clone the repository
+### 1. Clone the Repository
 
-git clone <YOUR-GITHUB-REPOSITORY-URL>
+```bash
+git clone https://github.com/Yash23032006/CivicAI.git
 cd CivicAI
+```
 
-2. Create a virtual environment
+### 2. Create a Virtual Environment
 
-Windows:
+**Windows:**
 
+```powershell
 python -m venv venv
 venv\Scripts\activate
+```
 
-3. Install dependencies
+### 3. Install Dependencies
 
+```bash
 pip install -r requirements.txt
+```
 
-4. Run the backend
+### 4. Configure Environment Variables
 
-python backend.py
+Create a `.env` file in the project root directory.
 
-5. Open the application
+Add the following variables using your own API credentials:
 
-Open:
+```env
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_SECRET_KEY=your_supabase_secret_key
+GEMINI_API_KEY=your_gemini_api_key
+```
 
-http://127.0.0.1:5000
 
-How It Works
+## How CivicAI Works
 
-A citizen creates an account or logs in.
+1. A citizen registers or logs into the platform.
+2. The citizen identifies a civic problem, such as a pothole, garbage accumulation, or a damaged streetlight.
+3. The complaint is submitted using text input or English voice input.
+4. The system analyzes the complaint and identifies its category.
+5. The system assesses severity and calculates a priority score.
+6. The complaint is associated with its submitted location and relevant evidence.
+7. A report ID is generated, and the request is stored.
+8. Citizens can track their submitted complaints through My Reports.
+9. Government agents can access civic complaint information through their dedicated dashboard.
+10. The dashboard provides civic statistics and city-based insights.
 
-The citizen describes a civic problem.
+## Project Objective
 
-The problem can be entered using text or English voice input.
+CivicAI aims to make civic grievance reporting more accessible, organized, and transparent by using AI-assisted analysis and digital infrastructure.
 
-The system identifies the issue category.
+It bridges the gap between citizens and government authorities by providing a structured platform for reporting public issues and monitoring their progress.
 
-The system analyzes the severity.
+## Note
 
-A priority score is calculated.
+CivicAI is a working prototype developed for AI-assisted civic issue reporting and digital governance.
 
-The report is stored with its location, category, severity, priority and status.
+Its classification, severity assessment, and priority scoring mechanisms are designed to assist with organizing civic complaints. They do not replace official government verification or decision-making.
 
-Citizens can view their submitted reports through My Reports.
+## Project Information
 
-The dashboard provides overall and city-based civic insights.
+**Project Name:** CivicAI – Citizen Development Intelligence
 
-Note
+**Track:** AI for Digital Public Infrastructure & Governance
 
-The current prototype uses rule-based AI-assisted classification, severity analysis and priority scoring. It is intended as a working prototype for civic issue reporting and digital governance.
-
-Project
-
-CivicAI – Citizen Development Intelligence
-
-Track: AI for Digital Public Infrastructure & Governance
+**Repository:** https://github.com/Yash23032006/CivicAI
