@@ -33,3 +33,6 @@ Thumbs.db
 
 # Vercel local configuration
 .vercel/
+
+users-backup.json
+migrate_citizens.py
